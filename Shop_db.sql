@@ -12,7 +12,7 @@ CREATE TABLE product(
 product_id INT PRIMARY KEY auto_increment,
 product_name varchar(100) NOT NULL,
 category VARCHAR(100),
-price DECIMAL(10,4) NOT NULL 
+price DECIMAL(10,2) NOT NULL 
 );
 
 CREATE TABLE orders(
@@ -58,4 +58,49 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (3, 3, 3),  # Order 3: 3 Shoes
 (3, 4, 1);  # Order 3: 1 Bag
 
+-- check on insertions
+TABLE customers;
+TABLE product;
+TABLE orders;
+TABLE order_items;
 
+# Show all customers. 
+SELECT * FROM customers;
+
+# Show all products
+SELECT * FROM product;
+
+# Show all orders with customer names. 
+SELECT orders.order_id, customers.name, orders.order_date
+FROM orders
+INNER JOIN customers ON orders.customer_id = customers.customer_id;
+
+# Show all order details with product names and quantities.
+SELECT order_items.order_id, product.product_id, product.product_name, order_items.quantity
+FROM order_items
+INNER JOIN product ON product.product_id = order_items.product_id;
+
+# total spent by each customer
+SELECT c.name, SUM(p.price * oi.quantity) AS total_spent
+FROM customers c
+JOIN orders o      ON c.customer_id = o.customer_id
+JOIN order_items oi ON o.order_id   = oi.order_id
+JOIN product p    ON oi.product_id = p.product_id
+GROUP BY c.customer_id, c.name;
+
+# distinct cities
+SELECT DISTINCT city
+FROM Customers;
+
+# items never ordered
+SELECT p.product_name
+FROM product p
+LEFT JOIN order_items oi ON p.product_id = oi.product_id
+WHERE oi.product_id IS NULL;
+
+# update phone price
+UPDATE product
+SET price = 8500
+WHERE product_name = 'Phone';
+
+TABLE product;
